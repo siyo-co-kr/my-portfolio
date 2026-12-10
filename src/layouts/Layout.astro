@@ -1,0 +1,102 @@
+---
+interface Props {
+	title: string;
+	description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ko">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="color-scheme" content="light dark" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--bg: #f7f6f2;
+		--surface: #ffffff;
+		--text: #1c1c1a;
+		--muted: #5e5d58;
+		--line: #e3e1da;
+		--accent: #2f5d50;
+		--accent-soft: #e4eee9;
+		--note-bg: #fbf4e3;
+		--note-text: #6b4f12;
+		--radius: 14px;
+		--max: 1040px;
+		font-family:
+			'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+		line-height: 1.7;
+		word-break: keep-all;
+		color: var(--text);
+		background: var(--bg);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--bg: #141513;
+			--surface: #1c1d1b;
+			--text: #ecebe6;
+			--muted: #a5a49d;
+			--line: #2e2f2c;
+			--accent: #8cc7b3;
+			--accent-soft: #1f2d28;
+			--note-bg: #2a2416;
+			--note-text: #e6c983;
+		}
+	}
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	body {
+		margin: 0;
+	}
+
+	a {
+		color: var(--accent);
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--accent);
+		outline-offset: 3px;
+		border-radius: 4px;
+	}
+
+	.skip-link {
+		position: absolute;
+		left: 1rem;
+		top: -3rem;
+		padding: 0.5rem 1rem;
+		background: var(--accent);
+		color: var(--bg);
+		border-radius: 8px;
+		z-index: 10;
+	}
+
+	.skip-link:focus {
+		top: 1rem;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+</style>
