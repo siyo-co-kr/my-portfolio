@@ -1,17 +1,338 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import { profile, principles, sections } from '../data/portfolio';
 
+const pageTitle = profile.name ? `${profile.name} · ${profile.role}` : `${profile.role} 포트폴리오`;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title={pageTitle} description={profile.headline}>
+	<header class="site-header">
+		<div class="wrap header-inner">
+			<a class="brand" href="#top">{profile.name || '포트폴리오'}</a>
+			<nav aria-label="섹션 이동">
+				<ul>
+					{
+						sections.map((s) => (
+							<li>
+								<a href={`#${s.id}`}>{s.title}</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main id="main">
+		<section class="hero wrap" id="top" aria-labelledby="hero-title">
+			<p class="eyebrow">{profile.role}</p>
+			<h1 id="hero-title">{profile.headline}</h1>
+			<p class="intro">{profile.intro}</p>
+			{
+				profile.links.length > 0 && (
+					<ul class="links">
+						{profile.links.map((l) => (
+							<li>
+								<a href={l.href}>{l.label}</a>
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</section>
+
+		<section class="wrap principles" aria-label="일하는 방식">
+			{
+				principles.map((p) => (
+					<div class="principle">
+						<h2>{p.title}</h2>
+						<p>{p.body}</p>
+					</div>
+				))
+			}
+		</section>
+
+		{
+			sections.map((section) => (
+				<section class="wrap work" id={section.id} aria-labelledby={`${section.id}-title`}>
+					<div class="work-head">
+						<span class="num" aria-hidden="true">
+							{section.number}
+						</span>
+						<div>
+							<h2 id={`${section.id}-title`}>{section.title}</h2>
+							<p class="summary">{section.summary}</p>
+						</div>
+					</div>
+
+					<ul class="cards">
+						{section.items.map((item) => (
+							<li class="card">
+								<h3>{item.title}</h3>
+								<dl>
+									<div>
+										<dt>한 일</dt>
+										<dd>{item.did}</dd>
+									</div>
+									{item.why && (
+										<div>
+											<dt>이유</dt>
+											<dd>{item.why}</dd>
+										</div>
+									)}
+								</dl>
+								{item.note && (
+									<p class="note">
+										<span class="note-label">범위</span>
+										{item.note}
+									</p>
+								)}
+								<ul class="tags" aria-label="관련 키워드">
+									{item.tags.map((t) => (
+										<li>{t}</li>
+									))}
+								</ul>
+							</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+	</main>
+
+	<footer class="wrap site-footer">
+		<p>표시된 ‘범위’는 테스트·로컬 점검, 설계 문서, 비활성 코드처럼 운영 적용 여부를 구분하기 위한 메모입니다.</p>
+	</footer>
+</Layout>
+
+<style>
+	.wrap {
+		width: min(100% - 2.5rem, var(--max));
+		margin-inline: auto;
+	}
+
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 5;
+		background: color-mix(in srgb, var(--bg) 88%, transparent);
+		backdrop-filter: blur(8px);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.header-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 3.5rem;
+	}
+
+	.brand {
+		font-weight: 700;
+		color: var(--text);
+		text-decoration: none;
+	}
+
+	nav ul {
+		display: flex;
+		gap: 1.25rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		font-size: 0.9rem;
+	}
+
+	nav a {
+		color: var(--muted);
+		text-decoration: none;
+	}
+
+	nav a:hover {
+		color: var(--text);
+	}
+
+	.hero {
+		padding: 6rem 0 3.5rem;
+	}
+
+	.eyebrow {
+		margin: 0 0 1rem;
+		color: var(--accent);
+		font-weight: 600;
+		letter-spacing: 0.02em;
+	}
+
+	.hero h1 {
+		margin: 0;
+		font-size: clamp(1.9rem, 4.5vw, 3rem);
+		line-height: 1.3;
+		letter-spacing: -0.02em;
+		max-width: 20em;
+	}
+
+	.intro {
+		margin: 1.5rem 0 0;
+		max-width: 40em;
+		color: var(--muted);
+		font-size: 1.075rem;
+	}
+
+	.links {
+		display: flex;
+		gap: 1rem;
+		list-style: none;
+		padding: 0;
+		margin: 1.75rem 0 0;
+	}
+
+	.principles {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 1rem;
+		padding-bottom: 3rem;
+	}
+
+	.principle {
+		padding: 1.25rem 1.5rem;
+		border-top: 3px solid var(--accent);
+		background: var(--surface);
+		border-radius: 0 0 var(--radius) var(--radius);
+	}
+
+	.principle h2 {
+		margin: 0 0 0.35rem;
+		font-size: 1.05rem;
+	}
+
+	.principle p {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+
+	.work {
+		padding: 3.5rem 0;
+		border-top: 1px solid var(--line);
+		scroll-margin-top: 3.5rem;
+	}
+
+	.work-head {
+		display: flex;
+		gap: 1.25rem;
+		align-items: baseline;
+		margin-bottom: 2rem;
+	}
+
+	.num {
+		font-size: 0.9rem;
+		font-weight: 700;
+		color: var(--accent);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.work h2 {
+		margin: 0;
+		font-size: clamp(1.4rem, 3vw, 1.85rem);
+		letter-spacing: -0.01em;
+	}
+
+	.summary {
+		margin: 0.5rem 0 0;
+		color: var(--muted);
+		max-width: 44em;
+	}
+
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		gap: 1rem;
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+		padding: 1.5rem;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+	}
+
+	.card h3 {
+		margin: 0;
+		font-size: 1.1rem;
+	}
+
+	dl {
+		margin: 0;
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	dt {
+		font-size: 0.78rem;
+		font-weight: 700;
+		color: var(--accent);
+		letter-spacing: 0.04em;
+	}
+
+	dd {
+		margin: 0.15rem 0 0;
+		font-size: 0.95rem;
+	}
+
+	.note {
+		margin: 0;
+		padding: 0.6rem 0.8rem;
+		background: var(--note-bg);
+		color: var(--note-text);
+		border-radius: 8px;
+		font-size: 0.88rem;
+	}
+
+	.note-label {
+		font-weight: 700;
+		margin-right: 0.5rem;
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		list-style: none;
+		padding: 0;
+		margin: auto 0 0;
+	}
+
+	.tags li {
+		padding: 0.15rem 0.6rem;
+		font-size: 0.8rem;
+		background: var(--accent-soft);
+		color: var(--accent);
+		border-radius: 999px;
+	}
+
+	.site-footer {
+		padding: 2.5rem 0 4rem;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+
+	@media (max-width: 720px) {
+		nav {
+			display: none;
+		}
+		.hero {
+			padding-top: 3.5rem;
+		}
+		.work-head {
+			flex-direction: column;
+			gap: 0.25rem;
+		}
+	}
+</style>
